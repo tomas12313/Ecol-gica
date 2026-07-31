@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eco-Lupa ESM | Gestión de Residuos Escolares</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #0f172a;
+            color: #f8fafc;
+            line-height: 1.6;
+        }
+
+        header {
+            background: linear-gradient(135deg, #b91c1c, #0284c7);
+            color: white;
+            padding: 50px 20px;
+            text-align: center;
+            border-bottom: 4px solid #f87171;
+        }
+
+        .icon-header {
+            font-size: 3.5rem;
+            margin-bottom: 10px;
+        }
+
+        header h1 {
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+            letter-spacing: 1px;
+        }
+
+        header p {
+            font-size: 1.1rem;
+            font-style: italic;
+            opacity: 0.9;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 25px 20px;
+        }
+
+        section {
+            background: #1e293b;
+            padding: 30px;
+            margin-bottom: 25px;
+            border-radius: 12px;
+            border: 1px solid #334155;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.3);
+        }
+
+        h2 {
+            color: #f87171;
+            border-left: 5px solid #0284c7;
+            padding-left: 12px;
+            margin-bottom: 15px;
+            font-size: 1.5rem;
+            text-transform: uppercase;
+        }
+
+        p {
+            margin-bottom: 15px;
+            font-size: 1.05rem;
+            text-align: justify;
+            color: #cbd5e1;
+        }
+
+        /* PLATAFORMA INTERACTIVA DE REPORTE */
+        .report-hub {
+            background: linear-gradient(145deg, #1e293b, #0f172a);
+            border: 2px solid #f87171;
+            padding: 30px;
+            border-radius: 16px;
+            text-align: center;
+            margin-top: 25px;
+        }
+
+        .form-select, .form-input {
+            width: 100%;
+            max-width: 450px;
+            padding: 12px;
+            background: #0f172a;
+            border: 1px solid #475569;
+            border-radius: 8px;
+            color: white;
+            font-size: 1rem;
+            text-align: center;
+            margin-bottom: 15px;
+        }
+
+        .form-select:focus, .form-input:focus {
+            outline: none;
+            border-color: #f87171;
+            box-shadow: 0 0 8px rgba(248, 113, 113, 0.4);
+        }
+
+        .btn-report {
+            background: linear-gradient(90deg, #dc2626, #0284c7);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 1.1rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            text-transform: uppercase;
+            transition: 0.3s;
+            width: 100%;
+            max-width: 450px;
+            box-shadow: 0 4px 12px rgba(220, 38, 38, 0.3);
+        }
+
+        .btn-report:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(248, 113, 113, 0.5);
+        }
+
+        /* FICHA RESORTES Y RESULTADOS */
+        .ticket-display {
+            display: none;
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            max-width: 400px;
+            margin: 25px auto 0 auto;
+            color: #0f172a;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+            animation: fadeIn 0.4s ease-out;
+            text-align: left;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.95); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .badge-urgencia {
+            background-color: #fee2e2;
+            color: #dc2626;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 0.9rem;
+            display: inline-block;
+            margin-bottom: 10px;
+            border: 1px solid #f87171;
+        }
+
+        .grid-afectados {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        @media (min-width: 600px) {
+            .grid-afectados {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        .card-afectado {
+            background: #0f172a;
+            border: 1px solid #334155;
+            padding: 20px;
+            border-radius: 8px;
+        }
+
+        .card-afectado h3 {
+            color: #38bdf8;
+            margin-bottom: 8px;
+            font-size: 1.1rem;
+        }
+
+        footer {
+            background-color: #0f172a;
+            color: #64748b;
+            text-align: center;
+            padding: 25px 20px;
+            margin-top: 40px;
+            font-size: 0.9rem;
+            border-top: 1px solid #334155;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="icon-header">⚠️🧹</div>
+        <h1>Eco-Lupa ESM</h1>
+        <p>“Sistema de Detección y Gestión Interactiva de Residuos en la I.E. Eusebio Septimio Mari”</p>
+    </header>
+
+    <div class="container">
+
+        <!-- CONTEXTO Y PROBLEMÁTICA -->
+        <section id="problematica">
+            <h2>Diagnóstico de la Basura en el Colegio</h2>
+            <p>Durante los recreos y actividades deportivas, la acumulación indebida de plásticos, empaques y restos orgánicos genera focos de contaminación en las zonas comunes. La falta de reporte rápido impide que los equipos de limpieza y los brigadistas ambientales actúen a tiempo.</p>
+            
+            <div class="grid-afectados">
+                <div class="card-afectado">
+                    <h3>⚽ Impacto en la Cancha de Fútbol</h3>
+                    <p>Las botellas plásticas deshechas tras los partidos acumulan calor, deterioran el espacio de juego y proyectan una mala imagen de la institución.</p>
+                </div>
+                <div class="card-afectado">
+                    <h3>🦠 Riesgo Sanitario General</h3>
+                    <p>Los deshechos expuestos al sol de Riohacha atraen plagas y generan mal olor, afectando la salud y comodidad de los estudiantes durante las clases.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SOLUCIÓN INTERACTIVA DENTRO DE LA WEB -->
+        <section id="solucion-interactiva">
+            <h2>Solución Digital: Mapeador de Puntos Críticos</h2>
+            <p>¡Ayuda a mantener limpio el colegio en tiempo real! Si detectas acumulación de basura en alguna área, utiliza este formulario interactivo. La plataforma registrará el punto crítico y emitirá una **Ficha Digital de Intervención Prioritaria**:</p>
+            
+            <div class="report-hub">
+                <p style="margin-bottom: 10px; font-weight: bold; color: #f87171;">1. ¿En qué zona detectaste la basura?</p>
+                <select id="zonaReporte" class="form-select">
+                    <option value="Cancha de Fútbol y Alrededores">Cancha de Fútbol y Alrededores</option>
+                    <option value="Patio Central de Recreo">Patio Central de Recreo</option>
+                    <option value="Pasillos del Bloque A">Pasillos del Bloque A</option>
+                    <option value="Zona de la Cooperativa / Tienda">Zona de la Cooperativa / Tienda</option>
+                </select>
+                
+                <p style="margin-bottom: 10px; font-weight: bold; color: #f87171;">2. ¿Qué tipo de residuo predomina?</p>
+                <select id="tipoBasura" class="form-select">
+                    <option value="Botellas plásticas y vasos desechables">Botellas plásticas y vasos desechables</option>
+                    <option value="Envolturas de mecatos y papeles">Envolturas de mecatos y papeles</option>
+                    <option value="Restos de comida u orgánicos">Restos de comida u orgánicos</option>
+                </select>
+
+                <p style="margin-bottom: 10px; font-weight: bold; color: #f87171;">3. Tu Nombre o Grado (Opcional):</p>
+                <input type="text" id="reportero" class="form-input" placeholder="Ej: Tomás (Grado 11°)" required>
+                
+                <br>
+                <button class="btn-report" onclick="generarReporte()">Generar Alerta de Limpieza</button>
+                
+                <!-- TARJETA CON LA FICHA PROCESADA -->
+                <div id="fichaContenedor" class="ticket-display">
+                    <div class="badge-urgencia">🚨 ALERTA AMBIENTAL GENERADA</div>
+                    <p style="font-size: 0.85rem; color: #64748b; font-weight: bold;" id="folioText">FOLIO: #ESM-0000</p>
+                    <hr style="margin: 10px 0; border: 0; border-top: 1px solid #e2e8f0;">
+                    
+                    <p style="font-size: 0.95rem; color: #0f172a; margin-bottom: 5px;"><strong>Ubicación:</strong> <span id="resZona" style="color: #0284c7;">-</span></p>
+                    <p style="font-size: 0.95rem; color: #0f172a; margin-bottom: 5px;"><strong>Residuos:</strong> <span id="resTipo">-</span></p>
+                    <p style="font-size: 0.95rem; color: #0f172a; margin-bottom: 5px;"><strong>Reportado por:</strong> <span id="resUser">-</span></p>
+                    
+                    <div style="background-color: #f1f5f9; padding: 10px; border-radius: 6px; margin-top: 12px;">
+                        <p style="font-size: 0.8rem; color: #334155; margin: 0; text-align: center;"><strong>Impacto Estimado:</strong> Limpiar este punto evita la acumulación de aprox. <strong>3.5 kg de residuos</strong> hoy.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PLAN DE ACCIÓN INSTITUCIONAL -->
+        <section id="plan">
+            <h2>¿Cómo se resuelve con esta herramienta?</h2>
+            <p>El uso de esta plataforma web permite un circuito de respuesta rápida:</p>
+            <ul>
+                <li><strong>Identificación Inmediata:</strong> Los estudiantes notifican en segundos desde su celular sin esperar a que termine la jornada.</li>
+                <li><strong>Patrullas Ambientales:</strong> Los vigías de cada salón consultan las alertas activas y acuden directamente al punto señalado.</li>
+                <li><strong>Reciclaje Eficiente:</strong> La basura reportada se separa de una vez en contenedores de plástico y papel para vender a las recicladoras.</li>
+            </ul>
+        </section>
+
+    </div>
+
+    <footer>
+        <p><strong>Plataforma Eco-Lupa — Proyecto Sanitario ESM</strong></p>
+        <p>© 2026 Institución Educativa Eusebio Septimio Mari | Riohacha, La Guajira</p>
+    </footer>
+
+    <!-- LÓGICA JAVASCRIPT PARA GENERAR LA FICHA -->
+    <script>
+        function generarReporte() {
+            var zona = document.getElementById('zonaReporte').value;
+            var tipo = document.getElementById('tipoBasura').value;
+            var usuario = document.getElementById('reportero').value;
+            
+            if(usuario.trim() === "") {
+                usuario = "Estudiante Anónimo";
+            }
+            
+            // Generar número de folio aleatorio
+            var numFolio = Math.floor(1000 + Math.random() * 9000);
+            
+            // Asignar datos al ticket
+            document.getElementById('folioText').innerText = "FOLIO DE CONTROL: #ESM-" + numFolio;
+            document.getElementById('resZona').innerText = zona;
+            document.getElementById('resTipo').innerText = tipo;
+            document.getElementById('resUser').innerText = usuario.toUpperCase();
+            
+            // Revelar la ficha en pantalla
+            document.getElementById('fichaContenedor').style.display = 'block';
+        }
+    </script>
+
+</body>
+</html>
